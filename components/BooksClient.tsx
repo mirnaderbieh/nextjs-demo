@@ -9,21 +9,23 @@ import { Book, Author } from "@/lib/data";
 import GenreFilter from "./GenreFilter";
 
 interface BooksClientProps {
-  initialBooks: Book[];
+  initialBooks: Book[];  // Only the current page's books
   authors: Author[];
+  allBooks: Book[];      // All books, for building the genre filter list
 }
 
 export default function BooksClient({
   initialBooks,
   authors,
+  allBooks
 }: BooksClientProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const searchParams = useSearchParams();
   const selectedGenre = searchParams.get("genre") ?? "all";
 
   // Get unique genres
-  const genres = useMemo(() => {
-    const genreSet = new Set(initialBooks.map((book) => book.genre));
+const genres = useMemo(() => {
+  const genreSet = new Set(allBooks.map(book => book.genre));
     return ["all", ...Array.from(genreSet)];
   }, [initialBooks]);
 
