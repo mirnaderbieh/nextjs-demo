@@ -24,10 +24,10 @@ export default function BooksClient({
   const selectedGenre = searchParams.get("genre") ?? "all";
 
   // Get unique genres
-const genres = useMemo(() => {
-  const genreSet = new Set(allBooks.map(book => book.genre));
+  const genres = useMemo(() => {
+    const genreSet = new Set(allBooks.map((book) => book.genre));
     return ["all", ...Array.from(genreSet)];
-  }, [initialBooks]);
+  }, [allBooks]);
 
   // Filter books based on search and genre
   const filteredBooks = useMemo(() => {

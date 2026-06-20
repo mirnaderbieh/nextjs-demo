@@ -30,7 +30,8 @@ export default function GenreFilter({ genres }: GenreFilterProps) {
         }
 
         // Navigate to the new URL
-        router.replace(`${pathname}?${params.toString()}`);
+        const query = params.toString();
+        router.replace(query ? `${pathname}?${query}` : pathname);
     }
 
     return (
