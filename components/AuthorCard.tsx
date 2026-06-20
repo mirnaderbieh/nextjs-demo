@@ -15,7 +15,7 @@ export default function AuthorCard({ author, bookCount }: AuthorCardProps) {
     >
       <div className="p-6">
         <div className="flex items-start gap-4 mb-4">
-          <div className="relative w-20 h-20 rounded-full overflow-hidden bg-zinc-200 dark:bg-zinc-800 flex-shrink-0">
+          <div className="relative w-20 h-20 rounded-full overflow-hidden bg-zinc-200 dark:bg-zinc-800 shrink-0">
             <Image
               src={author.imageUrl}
               alt={author.name}

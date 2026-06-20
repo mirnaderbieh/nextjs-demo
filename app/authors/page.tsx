@@ -1,9 +1,21 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { getAllAuthors, getBooksByAuthorId } from '@/lib/data';
+import Pagination from '@/components/Pagination';
 
-export default function AuthorsPage() {
+const PAGE_SIZE = 6;
+
+interface AuthorsPageProps {
+  searchParams: Promise<{ page?: string }>;
+}
+
+export default async function AuthorsPage({ searchParams }: AuthorsPageProps) {
+  const resolvedParams = await searchParams;
   const authors = getAllAuthors();
+  const currentPage = Number(resolvedParams.page ?? '1');
+  const totalPages = Math.ceil(authors.length / PAGE_SIZE);
+  const start = (currentPage - 1) * PAGE_SIZE;
+  const authorsForThisPage = authors.slice(start, start + PAGE_SIZE);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -12,7 +24,7 @@ export default function AuthorsPage() {
       </h1>
       
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {authors.map((author) => {
+        {authorsForThisPage.map((author) => {
           const bookCount = getBooksByAuthorId(author.id).length;
           
           return (
@@ -23,7 +35,7 @@ export default function AuthorsPage() {
             >
               <div className="p-6">
                 <div className="flex items-start gap-4 mb-4">
-                  <div className="relative w-20 h-20 rounded-full overflow-hidden bg-zinc-200 dark:bg-zinc-800 flex-shrink-0">
+                  <div className="relative w-20 h-20 rounded-full overflow-hidden bg-zinc-200 dark:bg-zinc-800 shrink-0">
                     <Image
                       src={author.imageUrl}
                       alt={author.name}
@@ -58,6 +70,13 @@ export default function AuthorsPage() {
           );
         })}
       </div>
+
+      <Pagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        basePath="/authors"
+        searchParams={{}}
+      />
     </div>
   );
 }
